@@ -1,0 +1,377 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "darwin-arm64", "darwin", "windows", "linux-musl-openssl-3.0.x", "debian-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================
+// USER (simplified - no auth needed for local desktop app)
+// ============================================================
+
+model User {
+  id              String   @id @default(cuid())
+  name            String   @default("Teacher")
+  locale          String   @default("en")
+  institutionType String   @default("k12")
+  terminology     String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  students       Student[]
+  classes        Class[]
+  attendanceRecords AttendanceRecord[]
+  gradeTopics    GradeTopic[]
+  grades         Grade[]
+  lessons        Lesson[]
+  timetableSlots TimetableSlot[]
+  tasks          Task[]
+  projects       Project[]
+  notes          Note[]
+  plannerEvents  PlannerEvent[]
+
+  @@map("users")
+}
+
+// ============================================================
+// MODULE: STUDENTS
+// ============================================================
+
+model Student {
+  id           String   @id @default(cuid())
+  userId       String
+  firstName    String
+  lastName     String
+  email        String?
+  studentId    String?
+  photoUrl     String?
+  notes        String?
+  customFields String?
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user              User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  classEnrollments  ClassEnrollment[]
+  attendanceRecords AttendanceRecord[]
+  grades            Grade[]
+  noteLinks         NoteLink[]
+
+  @@index([userId])
+  @@index([userId, lastName, firstName])
+  @@map("students")
+}
+
+// ============================================================
+// MODULE: CLASSES
+// ============================================================
+
+model Class {
+  id           String   @id @default(cuid())
+  userId       String
+  name         String
+  subject      String?
+  description  String?
+  color        String?
+  academicYear String?
+  term         String?
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user              User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  enrollments       ClassEnrollment[]
+  attendanceRecords AttendanceRecord[]
+  gradeTopics       GradeTopic[]
+  lessons           Lesson[]
+  timetableSlots    TimetableSlot[]
+  noteLinks         NoteLink[]
+  plannerEvents     PlannerEvent[]
+
+  @@index([userId])
+  @@map("classes")
+}
+
+model ClassEnrollment {
+  id         String   @id @default(cuid())
+  classId    String
+  studentId  String
+  enrolledAt DateTime @default(now())
+
+  class   Class   @relation(fields: [classId], references: [id], onDelete: Cascade)
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([classId, studentId])
+  @@map("class_enrollments")
+}
+
+// ============================================================
+// MODULE: ATTENDANCE
+// ============================================================
+
+model AttendanceRecord {
+  id        String   @id @default(cuid())
+  userId    String
+  classId   String
+  studentId String
+  date      DateTime
+  status    String   // PRESENT, ABSENT, LATE, EXCUSED
+  note      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  class   Class   @relation(fields: [classId], references: [id], onDelete: Cascade)
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([classId, studentId, date])
+  @@index([userId, date])
+  @@index([classId, date])
+  @@map("attendance_records")
+}
+
+// ============================================================
+// MODULE: GRADES
+// ============================================================
+
+model GradeTopic {
+  id          String    @id @default(cuid())
+  userId      String
+  classId     String
+  name        String
+  description String?
+  maxScore    Float     @default(100)
+  weight      Float     @default(1.0)
+  category    String?
+  date        DateTime?
+  sortOrder   Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  class  Class   @relation(fields: [classId], references: [id], onDelete: Cascade)
+  grades Grade[]
+
+  @@index([userId])
+  @@index([classId])
+  @@map("grade_topics")
+}
+
+model Grade {
+  id           String   @id @default(cuid())
+  userId       String
+  gradeTopicId String
+  studentId    String
+  score        Float?
+  comment      String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  gradeTopic GradeTopic @relation(fields: [gradeTopicId], references: [id], onDelete: Cascade)
+  student    Student    @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([gradeTopicId, studentId])
+  @@index([studentId])
+  @@map("grades")
+}
+
+// ============================================================
+// MODULE: LESSONS
+// ============================================================
+
+model Lesson {
+  id          String   @id @default(cuid())
+  userId      String
+  classId     String?
+  title       String
+  description String?
+  objectives  String?
+  materials   String?
+  procedure   String?
+  reflection  String?
+  unitName    String?
+  duration    Int?
+  date        DateTime?
+  status      String   @default("DRAFT") // DRAFT, PLANNED, COMPLETED, CANCELLED
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user        User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  class       Class?             @relation(fields: [classId], references: [id], onDelete: SetNull)
+  attachments LessonAttachment[]
+  noteLinks   NoteLink[]
+
+  @@index([userId])
+  @@index([classId])
+  @@index([userId, date])
+  @@map("lessons")
+}
+
+model LessonAttachment {
+  id        String   @id @default(cuid())
+  lessonId  String
+  fileName  String
+  fileUrl   String
+  fileType  String?
+  fileSize  Int?
+  createdAt DateTime @default(now())
+
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@map("lesson_attachments")
+}
+
+// ============================================================
+// MODULE: TIMETABLE
+// ============================================================
+
+model TimetableSlot {
+  id        String   @id @default(cuid())
+  userId    String
+  classId   String?
+  dayOfWeek String   // MONDAY, TUESDAY, etc.
+  startTime String
+  endTime   String
+  room      String?
+  label     String?
+  color     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user  User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  class Class? @relation(fields: [classId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([userId, dayOfWeek])
+  @@map("timetable_slots")
+}
+
+// ============================================================
+// MODULE: TASKS / PROJECTS
+// ============================================================
+
+model Project {
+  id          String   @id @default(cuid())
+  userId      String
+  name        String
+  description String?
+  color       String?
+  isArchived  Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user  User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tasks Task[]
+
+  @@index([userId])
+  @@map("projects")
+}
+
+model Task {
+  id          String    @id @default(cuid())
+  userId      String
+  projectId   String?
+  title       String
+  description String?
+  status      String    @default("TODO") // TODO, IN_PROGRESS, DONE, CANCELLED
+  priority    String    @default("MEDIUM") // LOW, MEDIUM, HIGH, URGENT
+  dueDate     DateTime?
+  completedAt DateTime?
+  sortOrder   Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  project Project? @relation(fields: [projectId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([userId, status])
+  @@index([userId, dueDate])
+  @@map("tasks")
+}
+
+// ============================================================
+// MODULE: NOTES
+// ============================================================
+
+model Note {
+  id        String   @id @default(cuid())
+  userId    String
+  title     String?
+  content   String
+  isPinned  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user  User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tags  NoteTag[]
+  links NoteLink[]
+
+  @@index([userId])
+  @@index([userId, isPinned])
+  @@map("notes")
+}
+
+model NoteTag {
+  id     String @id @default(cuid())
+  noteId String
+  tag    String
+
+  note Note @relation(fields: [noteId], references: [id], onDelete: Cascade)
+
+  @@unique([noteId, tag])
+  @@index([tag])
+  @@map("note_tags")
+}
+
+model NoteLink {
+  id        String @id @default(cuid())
+  noteId    String
+  linkType  String // STUDENT, CLASS, LESSON
+  studentId String?
+  classId   String?
+  lessonId  String?
+
+  note    Note     @relation(fields: [noteId], references: [id], onDelete: Cascade)
+  student Student? @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  class   Class?   @relation(fields: [classId], references: [id], onDelete: Cascade)
+  lesson  Lesson?  @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@index([noteId])
+  @@index([studentId])
+  @@index([classId])
+  @@index([lessonId])
+  @@map("note_links")
+}
+
+// ============================================================
+// MODULE: DAILY PLANNER
+// ============================================================
+
+model PlannerEvent {
+  id          String   @id @default(cuid())
+  userId      String
+  classId     String?
+  title       String
+  description String?
+  date        DateTime
+  startTime   String?
+  endTime     String?
+  isAllDay    Boolean  @default(false)
+  eventType   String   @default("EVENT") // EVENT, BLOCK, REMINDER, DEADLINE
+  color       String?
+  isCompleted Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user  User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  class Class? @relation(fields: [classId], references: [id], onDelete: SetNull)
+
+  @@index([userId, date])
+  @@map("planner_events")
+}

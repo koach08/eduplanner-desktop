@@ -1,0 +1,308 @@
+{
+  "common": {
+    "appName": "EduPlanner",
+    "save": "保存",
+    "cancel": "キャンセル",
+    "delete": "削除",
+    "edit": "編集",
+    "create": "作成",
+    "search": "検索...",
+    "loading": "読み込み中...",
+    "noResults": "結果が見つかりません",
+    "confirm": "確認",
+    "back": "戻る",
+    "actions": "操作",
+    "all": "すべて",
+    "active": "有効",
+    "archived": "アーカイブ"
+  },
+  "auth": {
+    "login": "ログイン",
+    "register": "アカウント作成",
+    "logout": "ログアウト",
+    "email": "メールアドレス",
+    "password": "パスワード",
+    "name": "名前",
+    "confirmPassword": "パスワード確認",
+    "forgotPassword": "パスワードを忘れた方",
+    "noAccount": "アカウントをお持ちでない方",
+    "hasAccount": "すでにアカウントをお持ちの方",
+    "orContinueWith": "または以下でログイン",
+    "google": "Google",
+    "loginError": "メールアドレスまたはパスワードが正しくありません",
+    "registerError": "アカウントを作成できませんでした"
+  },
+  "nav": {
+    "dashboard": "ダッシュボード",
+    "students": "{{term:learners}}管理",
+    "classes": "{{term:classes}}管理",
+    "attendance": "{{term:attendance}}管理",
+    "grades": "{{term:grades}}管理",
+    "lessons": "{{term:lessons}}計画",
+    "timetable": "時間割",
+    "tasks": "タスク",
+    "notes": "ノート",
+    "planner": "プランナー",
+    "settings": "設定",
+    "billing": "請求",
+    "pricing": "モジュール購入"
+  },
+  "dashboard": {
+    "welcome": "おかえりなさい、{name}さん",
+    "quickStats": "概要",
+    "totalStudents": "{{term:learners}}数",
+    "totalClasses": "{{term:classes}}数",
+    "todayAttendance": "本日の{{term:attendance}}",
+    "upcomingTasks": "今後のタスク",
+    "recentNotes": "最近のノート"
+  },
+  "modules": {
+    "students": {
+      "name": "{{term:learners}}管理",
+      "description": "{{term:learners}}名簿、プロフィール、連絡先を管理"
+    },
+    "classes": {
+      "name": "{{term:classes}}管理",
+      "description": "{{term:classes}}、教科、{{term:learners}}の所属を整理"
+    },
+    "attendance": {
+      "name": "{{term:attendance}}管理",
+      "description": "ワンタップで出席・欠席・遅刻を記録"
+    },
+    "grades": {
+      "name": "{{term:grades}}管理",
+      "description": "評価項目の作成、スコア入力、レポート生成"
+    },
+    "lessons": {
+      "name": "{{term:lessons}}計画",
+      "description": "目標、教材、手順を含む{{term:lessons}}計画を作成"
+    },
+    "timetable": {
+      "name": "時間割",
+      "description": "週間の{{term:lessons}}スケジュールを一覧表示"
+    },
+    "tasks": {
+      "name": "タスク・プロジェクト",
+      "description": "教員の個人タスクとプロジェクトを管理"
+    },
+    "notes": {
+      "name": "ノート",
+      "description": "{{term:learners}}、{{term:classes}}、{{term:lessons}}に紐づくメモ"
+    },
+    "planner": {
+      "name": "デイリープランナー",
+      "description": "日・週表示のカレンダーでタイムブロックを管理"
+    },
+    "locked": "このモジュールはロックされています",
+    "unlock": "モジュールを解除する",
+    "requires": "必要なモジュール: {deps}",
+    "purchased": "購入済み"
+  },
+  "pricing": {
+    "title": "モジュールを選択",
+    "subtitle": "必要なモジュールだけ購入、またはフルバンドルでお得に",
+    "bundle": "Ultimate Educator Planner",
+    "bundleDesc": "全9モジュールを特別価格で",
+    "bundleSave": "{amount}お得",
+    "buyModule": "モジュールを購入",
+    "buyBundle": "フルバンドルを購入",
+    "perModule": "モジュール単位"
+  },
+  "students": {
+    "title": "{{term:learners}}一覧",
+    "addStudent": "{{term:learner}}を追加",
+    "editStudent": "{{term:learner}}を編集",
+    "firstName": "名",
+    "lastName": "姓",
+    "email": "メールアドレス",
+    "studentId": "学籍番号",
+    "notes": "メモ",
+    "noStudents": "まだ{{term:learners}}がいません。最初の{{term:learner}}を追加しましょう。",
+    "deleteConfirm": "この{{term:learner}}を削除してよろしいですか？"
+  },
+  "classes": {
+    "title": "{{term:classes}}一覧",
+    "addClass": "{{term:class}}を追加",
+    "editClass": "{{term:class}}を編集",
+    "name": "{{term:class}}名",
+    "subject": "教科",
+    "description": "説明",
+    "color": "カラー",
+    "academicYear": "年度",
+    "term": "学期",
+    "studentCount": "{count}人の{{term:learners}}",
+    "manageStudents": "{{term:learners}}を管理",
+    "enrollStudent": "{{term:learner}}を登録",
+    "removeStudent": "{{term:learner}}を削除",
+    "noClasses": "まだ{{term:classes}}がありません。最初の{{term:class}}を作成しましょう。"
+  },
+  "attendance": {
+    "title": "{{term:attendance}}管理",
+    "date": "日付",
+    "selectClass": "{{term:class}}を選択",
+    "present": "出席",
+    "absent": "欠席",
+    "late": "遅刻",
+    "excused": "公欠",
+    "markAll": "一括登録",
+    "summary": "概要",
+    "rate": "{{term:attendance}}率",
+    "noRecords": "この日の{{term:attendance}}記録はありません"
+  },
+  "grades": {
+    "title": "{{term:grades}}管理",
+    "addTopic": "評価項目を追加",
+    "topicName": "項目名",
+    "maxScore": "満点",
+    "weight": "重み",
+    "category": "カテゴリ",
+    "score": "スコア",
+    "average": "平均",
+    "enterScores": "スコアを入力",
+    "noTopics": "まだ評価項目がありません"
+  },
+  "lessons": {
+    "title": "{{term:lessons}}計画",
+    "addLesson": "{{term:lesson}}を追加",
+    "lessonTitle": "{{term:lesson}}タイトル",
+    "objectives": "学習目標",
+    "materials": "教材",
+    "procedure": "手順",
+    "reflection": "振り返り",
+    "unit": "ユニット",
+    "duration": "時間（分）",
+    "status": "ステータス",
+    "draft": "下書き",
+    "planned": "計画済み",
+    "completed": "完了",
+    "noLessons": "まだ{{term:lessons}}計画がありません"
+  },
+  "timetable": {
+    "title": "時間割",
+    "addSlot": "コマを追加",
+    "room": "教室",
+    "startTime": "開始時間",
+    "endTime": "終了時間",
+    "monday": "月",
+    "tuesday": "火",
+    "wednesday": "水",
+    "thursday": "木",
+    "friday": "金",
+    "saturday": "土",
+    "sunday": "日"
+  },
+  "tasks": {
+    "title": "タスク",
+    "addTask": "タスクを追加",
+    "taskTitle": "タスク名",
+    "dueDate": "期限",
+    "priority": "優先度",
+    "project": "プロジェクト",
+    "addProject": "プロジェクトを追加",
+    "todo": "未着手",
+    "inProgress": "進行中",
+    "done": "完了",
+    "low": "低",
+    "medium": "中",
+    "high": "高",
+    "urgent": "緊急",
+    "noTasks": "まだタスクがありません"
+  },
+  "notes": {
+    "title": "ノート",
+    "addNote": "ノートを追加",
+    "noteTitle": "タイトル",
+    "content": "内容",
+    "tags": "タグ",
+    "pinned": "ピン留め",
+    "linkedTo": "リンク先",
+    "noNotes": "まだノートがありません"
+  },
+  "planner": {
+    "title": "プランナー",
+    "addEvent": "予定を追加",
+    "eventTitle": "予定名",
+    "date": "日付",
+    "startTime": "開始時間",
+    "endTime": "終了時間",
+    "allDay": "終日",
+    "event": "予定",
+    "block": "タイムブロック",
+    "reminder": "リマインダー",
+    "deadline": "締切",
+    "today": "今日",
+    "dayView": "日",
+    "weekView": "週"
+  },
+  "help": {
+    "dashboard": "概要ページです。{{term:learners}}数、{{term:classes}}数、今後のタスク、最近のノートを一目で確認できます。",
+    "students": "{{term:learners}}を追加・編集・検索できます。CSVファイルで一括インポートも可能です。\n{{term:learners}}名をクリックすると、{{term:attendance}}・{{term:grades}}・ノートを確認できるカルテが開きます。",
+    "classes": "{{term:classes}}を作成し、{{term:learners}}を登録します。{{term:classes}}は{{term:attendance}}・{{term:grades}}・時間割・{{term:lessons}}計画で使用されます。",
+    "attendance": "{{term:classes}}と日付を選択し、各{{term:learners}}をタップして{{term:attendance}}状況を記録します。\n全員一括で出席・欠席をマークすることもできます。",
+    "grades": "{{term:classes}}を選択して評価項目を作成し、各{{term:learners}}のスコアを入力します。\n平均点が自動計算されます。",
+    "lessons": "目標、教材、手順を含む{{term:lessons}}計画を作成します。\n{{term:classes}}に紐づけてステータスを管理できます（下書き→計画済み→完了）。",
+    "timetable": "曜日ごとにコマを追加して週間スケジュールを作成します。\n各コマに{{term:classes}}と教室を割り当てられます。",
+    "tasks": "個人タスクとプロジェクトを管理します。優先度、期限を設定して進捗を追跡します。\nプロジェクトごとにタスクを整理できます。",
+    "notes": "メモを作成して{{term:learners}}・{{term:classes}}・{{term:lessons}}に紐づけます。\nタグで分類し、重要なノートはピン留めできます。",
+    "planner": "予定、タイムブロック、リマインダー、締切で1日・週を計画します。\n日表示と週表示を切り替えてスケジュールを確認できます。",
+    "settings": "名前、言語、用語設定を変更できます。\nデータをバックアップファイルとしてエクスポートできます。"
+  },
+  "csv": {
+    "importCsv": "CSV一括インポート",
+    "importTitle": "CSVから{{term:learners}}を一括インポート",
+    "selectFile": "CSVファイルを選択",
+    "template": "テンプレートをダウンロード",
+    "preview": "{count}名の{{term:learners}}がインポートされます",
+    "importing": "インポート中...",
+    "importSuccess": "{count}名の{{term:learners}}をインポートしました",
+    "importError": "CSVインポートエラー",
+    "invalidFormat": "CSVフォーマットが無効です。必須列: firstName, lastName",
+    "noData": "CSVファイルに有効なデータが見つかりません"
+  },
+  "settings_page": {
+    "profile": "プロフィール",
+    "data": "データ",
+    "institutionType": "教育機関タイプ",
+    "terminology": "用語設定",
+    "k12": "小中高",
+    "university": "大学",
+    "vocational": "専門学校",
+    "cram_school": "塾",
+    "custom": "カスタム",
+    "termLabel_learner": "学習者（単数）",
+    "termLabel_learners": "学習者（複数）",
+    "termLabel_class": "クラス（単数）",
+    "termLabel_classes": "クラス（複数）",
+    "termLabel_lesson": "授業（単数）",
+    "termLabel_lessons": "授業（複数）",
+    "termLabel_attendance": "出席",
+    "termLabel_grades": "成績",
+    "exportDescription": "すべてのデータをJSONバックアップファイルとしてエクスポートします。"
+  },
+  "studentDetail": {
+    "attendanceTab": "{{term:attendance}}",
+    "gradesTab": "{{term:grades}}",
+    "notesTab": "ノート",
+    "attendanceRate": "{{term:attendance}}率",
+    "totalClasses": "総{{term:lessons}}数",
+    "averageScore": "平均点",
+    "noAttendance": "{{term:attendance}}記録がありません",
+    "noGrades": "{{term:grades}}記録がありません",
+    "noNotes": "紐づけられたノートがありません",
+    "recentAttendance": "最近の{{term:attendance}}記録",
+    "classes": "所属{{term:classes}}",
+    "addNote": "ノートを追加"
+  },
+  "classDetail": {
+    "students": "{{term:learners}}",
+    "attendance": "{{term:attendance}}",
+    "grades": "{{term:grades}}",
+    "lessons": "{{term:lessons}}",
+    "studentCount": "登録{{term:learners}}数",
+    "attendanceRate": "{{term:attendance}}率",
+    "averageGrade": "平均{{term:grades}}",
+    "noStudents": "{{term:learners}}がいません",
+    "noLessons": "{{term:lessons}}がありません",
+    "noGrades": "{{term:grades}}がありません"
+  }
+}
