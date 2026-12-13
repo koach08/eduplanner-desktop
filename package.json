@@ -50,5 +50,5 @@
     "vite-plugin-electron-renderer": "^0.14.6"
   },
   "author": "",
-  "license": "MIT"
+  "license": "AGPL-3.0-only"
 }
