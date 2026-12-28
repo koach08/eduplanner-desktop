@@ -30,7 +30,9 @@ export function getPrisma(): PrismaClient {
 
 export async function initDatabase(): Promise<void> {
   const dbPath = getDbPath();
-  const isNewDb = !fs.existsSync(dbPath);
+  // Prisma's schema engine may fail to create a missing SQLite file.
+  // Append mode creates it on first launch and never truncates existing data.
+  fs.closeSync(fs.openSync(dbPath, "a", 0o600));
 
   // Run migrations
   try {

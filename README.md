@@ -38,6 +38,8 @@ EduPlanner は、教員のためのオールインワン授業計画デスクト
 
 ### セットアップ
 
+初回起動時にローカルの SQLite を自動で初期化します。既存のデータと分けて試すには、起動前に環境変数 `EDUPLANNER_DEV_USER_DATA` に空のディレクトリを指定してください。
+
 ```bash
 # リポジトリをクローン
 git clone https://github.com/koach08/eduplanner-desktop.git
@@ -94,6 +96,8 @@ EduPlanner is an all-in-one lesson planning desktop app for educators. It works 
 | Build | electron-builder |
 
 ### Setup
+
+The app initializes its local SQLite database on first launch. To try it without using your existing data, set `EDUPLANNER_DEV_USER_DATA` to an empty directory before starting development mode.
 
 ```bash
 # Clone the repository

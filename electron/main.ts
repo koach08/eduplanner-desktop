@@ -18,6 +18,12 @@ process.env.VITE_PUBLIC = process.env.VITE_DEV_SERVER_URL
   ? path.join(process.env.DIST_ELECTRON, "../public")
   : process.env.DIST;
 
+// Keep development and demo data separate from the installed app when requested.
+const developmentUserData = process.env.EDUPLANNER_DEV_USER_DATA;
+if (!app.isPackaged && developmentUserData) {
+  app.setPath("userData", path.resolve(developmentUserData));
+}
+
 let mainWindow: BrowserWindow | null = null;
 
 function createWindow() {
